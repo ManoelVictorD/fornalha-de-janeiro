@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Jogo de sete dias de onda de calor: confira calor, agua e sombra e decida seguir, adaptar ou parar. Fonte Inmet, alerta vermelho de 30/12/2026."
+    />
+    <meta name="theme-color" content="#2e1038" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fornalha de Janeiro: sete dias de onda de calor, decisao a decisao" />
+    <meta property="og:description" content="Cenas de onda de calor: pode seguir, adapte antes ou pare agora. Treino em linguagem simples." />
+    <meta property="og:url" content="https://manoelvictord.github.io/fornalha-de-janeiro/" />
+    <meta property="og:image" content="https://manoelvictord.github.io/fornalha-de-janeiro/screenshots/jogo-desktop.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Fornalha de Janeiro",
+        "url": "https://manoelvictord.github.io/fornalha-de-janeiro/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "description": "Jogo de sete dias de onda de calor: confira calor, agua e sombra antes de decidir.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Fornalha de Janeiro: sete dias de onda de calor, decisao a decisao</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o jogo</a>
+    <div id="app" data-estado="carregando" aria-busy="true">
+      <p class="carregando-texto" role="status">
+        Carregando o balcão de treino...
+      </p>
+    </div>
+    <noscript>
+      <p>
+        Este jogo precisa de JavaScript para jogar as cenas. Sem ele, leia o
+        resumo no README do repositorio: alerta vermelho do Inmet de 30/12/2026, grande perigo em 2.387 municipios. Confira calor, agua e sombra antes de seguir.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
