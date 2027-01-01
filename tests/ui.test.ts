@@ -83,16 +83,12 @@ describe("interface", () => {
     expect(raiz.querySelectorAll(".linha-cena")).toHaveLength(18);
   });
 
-  it("histórico vazio convida a jogar; ilegível mostra erro com saída", () => {
+  it("histórico vazio convida a jogar e registro antigo em claro é apagado", () => {
+    window.localStorage.setItem("fornalha-de-janeiro:historico:v1", "{quebrado");
     const raiz = montar();
     clicarPorTexto(raiz, "Meu histórico");
     expect(raiz.textContent).toContain("Nenhuma sessão registrada");
-    window.localStorage.setItem("fornalha-de-janeiro:historico:v1", "{quebrado");
-    clicarPorTexto(raiz, "Jogar");
-    clicarPorTexto(raiz, "Meu histórico");
-    expect(raiz.textContent).toContain("ilegível");
-    clicarPorTexto(raiz, "Apagar e recomeçar");
-    expect(raiz.textContent).toContain("Nenhuma sessão registrada");
+    expect(window.localStorage.getItem("fornalha-de-janeiro:historico:v1")).toBeNull();
   });
 
   it("termina a sessão curta, mostra treino fechado e salva histórico", () => {
@@ -172,18 +168,11 @@ describe("interface, caminhos restantes", () => {
     expect(raiz.textContent).toContain("Cena 2 de 6");
   });
 
-  it("apaga histórico com registros", () => {
-    window.localStorage.setItem(
-      "fornalha-de-janeiro:historico:v1",
-      JSON.stringify([
-        { data: "2026-12-21T12:00:00.000Z", nivel: "curto", acertos: 4, total: 6, percentual: 67 },
-      ]),
-    );
+  it("histórico da sessão não persiste placar em claro", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Meu histórico");
-    expect(raiz.textContent).toContain("sessão curto");
-    clicarPorTexto(raiz, "Apagar o histórico");
-    expect(raiz.textContent).toContain("Nenhuma sessão registrada");
+    expect(raiz.textContent).toContain("Meu histórico nesta sessão");
+    expect(window.localStorage.getItem("fornalha-de-janeiro:historico:v1")).toBeNull();
   });
 });
 

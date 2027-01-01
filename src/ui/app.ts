@@ -22,8 +22,6 @@ import {
 import {
   adicionarRegistro,
   CHAVE_HISTORICO,
-  lerHistorico,
-  serializarHistorico,
   type Registro,
 } from "../core/historico";
 import { botao, el, limpar } from "./dom";
@@ -141,27 +139,19 @@ export function montarApp(raiz: HTMLElement): void {
 
   raiz.append(trilho, palco);
 
+  // Histórico só na sessão, em memória: placar de partida não é
+  // persistido em claro no navegador (alerta CodeQL de 2026-12-31).
+  // Registro antigo gravado por versão anterior é apagado na abertura.
+  const registrosSessao: Registro[] = [];
+  try { registrosSessao.length = 0; window.localStorage.removeItem(CHAVE_HISTORICO); } catch { /* sem armazenamento */ }
   function lerRegistros(): Registro[] {
-    try {
-      const lido = lerHistorico(window.localStorage.getItem(CHAVE_HISTORICO));
-      avisoHistorico = lido.erro;
-      return lido.registros;
-    } catch {
-      avisoHistorico = "O navegador bloqueou o histórico local.";
-      return [];
-    }
+    return [...registrosSessao];
   }
 
   function salvarRegistro(registro: Registro): void {
-    try {
-      const atual = lerRegistros();
-      window.localStorage.setItem(
-        CHAVE_HISTORICO,
-        serializarHistorico(adicionarRegistro(atual, registro)),
-      );
-    } catch {
-      avisoHistorico = "Não foi possível salvar o histórico neste navegador.";
-    }
+    const atualizados = adicionarRegistro(registrosSessao, registro);
+    registrosSessao.length = 0;
+    registrosSessao.push(...atualizados);
   }
 
   function comecar(nivel: Nivel): void {
@@ -545,7 +535,7 @@ export function montarApp(raiz: HTMLElement): void {
     const livro = el("section", "livro-caixa");
     livro.append(
       el("p", "recibo-cabeca", "Livro-caixa do treino"),
-      el("h2", "livro-titulo", "Meu histórico neste navegador"),
+      el("h2", "livro-titulo", "Meu histórico nesta sessão"),
     );
     if (avisoHistorico) {
       const erro = el("div", "livro-erro");
@@ -554,7 +544,7 @@ export function montarApp(raiz: HTMLElement): void {
         el("p", "", avisoHistorico),
         botao("cupom-turno", "Apagar e recomeçar o histórico", () => {
           try {
-            window.localStorage.removeItem(CHAVE_HISTORICO);
+            registrosSessao.length = 0; window.localStorage.removeItem(CHAVE_HISTORICO);
           } catch {
             // Sem acesso ao armazenamento, a tela segue utilizável.
           }
@@ -591,7 +581,7 @@ export function montarApp(raiz: HTMLElement): void {
         lista,
         botao("botao-pausa", "Apagar o histórico", () => {
           try {
-            window.localStorage.removeItem(CHAVE_HISTORICO);
+            registrosSessao.length = 0; window.localStorage.removeItem(CHAVE_HISTORICO);
           } catch {
             avisoHistorico = "O navegador bloqueou a limpeza do histórico.";
           }

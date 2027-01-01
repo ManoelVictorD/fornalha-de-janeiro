@@ -1,39 +1,47 @@
-# Runbook de operacao
+# Operação da Fornalha de Janeiro
 
-Operacao do fornalha-de-janeiro: pagina estatica no GitHub Pages e
-nenhum servico operado com dado de usuario; o historico fica no
-aparelho de quem usa.
+Jogo de sete dias de onda de calor: cada carta pede uma decisão para
+proteger idoso, água e energia, com placar de risco e explicação com
+fonte. Operar aqui é manter a página, as cartas e o histórico local
+de partidas, que fica só no navegador de quem joga.
 
-## Sinais
+## Subir cartas e página
 
-- Uptime horario em `.github/workflows/uptime.yml`: falha abre issue de
-  alerta e a recuperacao fecha o ciclo.
-- SLO numerico em `docs/SLO.md` e plano em `INCIDENT-RESPONSE.md`.
-- security.txt publicado em `public/.well-known/security.txt`.
+A página é construída com Vite e publicada no Pages. Carta nova ou
+placar ajustado só sobe com `npm test`, cobertura e gate visual
+verdes, e a fonte do alerta de calor citada na carta com data. Build
+quebrado não se força: a versão anterior continua no ar até a nova
+passar inteira.
 
-## Resposta
+## Saúde durante a onda
 
-1. Confirmar o alcance: Pages, repositorio, dependencias ou workflows.
-2. Conter: reverter o commit pelo historico, desativar o workflow
-   afetado e rotacionar segredo exposto antes de qualquer outra coisa.
-3. Rollback: republicar a versao anterior da pagina; o drill de
-   rollback roda no CI com RTO medido (job Drill de rollback).
-4. Corrigir na mesma passada, com teste que reproduz o problema.
-5. Re-verificar CI no HEAD, Pages ao vivo e alertas abertos.
-6. Registrar o ocorrido no CHANGELOG com data e causa.
+Monitoramento horário confere a página e o security.txt. Em semana
+de alerta vermelho, saúde também é a fonte dentro da validade: o
+gate de frescor reprova recorte vencido, porque conselho de calor
+com dado velho pode mandar a pessoa errada para a rua no pior
+horário. Sintoma grave continua sendo emergência, e a página diz
+para ligar 192 sem rodeio.
 
-## Release
+## Histórico que some ou quebra
 
-Tag SemVer dispara `.github/workflows/release.yml` com SBOM SPDX e
-atestacao de proveniencia. Correcao de release publicada sai em versao
-nova, nunca reescrevendo a tag.
+O histórico de partidas é guardado localmente e lido com validação:
+registro adulterado ou antigo vira lista vazia com aviso, nunca tela
+quebrada. Se o relato for histórico sumindo, o diagnóstico confere
+se o navegador bloqueou armazenamento e se a chave do histórico
+mudou de versão sem migração. Nenhum histórico é enviado para
+depuração; pede-se só o navegador e o passo que apagou.
 
-## Postmortem sem culpa (ESP-10, 2026-12-23)
+## Reverter sem apagar partida
 
-Incidente relevante fechado ganha registro escrito neste repositorio:
-impacto, linha do tempo, causas contribuintes e acoes preventivas com
-dono e prazo, revisado antes de fechar. Sem apontar pessoa como causa:
-o sistema e que falhou. Fonte do criterio: Google SRE Book, capitulo
-15, Postmortem Culture, inserido no catalogo em 2026-12-22. Superficie
-operada aqui: jogo estatico no navegador, sem servidor, sem conta e sem coleta. A licao vira criterio, teste ou trava
-quando couber, e o registro fica ligado ao commit da correcao.
+Rollback da página republica o commit anterior e não toca no
+histórico guardado no navegador. Se a versão nova gravou registro
+em formato que a anterior não lê, a leitura validada descarta o
+registro e avisa, em vez de travar o jogo. Carta com conselho errado
+sai do ar na hora e volta corrigida com teste.
+
+## Escalação e registro
+
+Conselho de saúde errado é relato urgente pelo canal privado, com a
+carta e o dia do jogo nomeados. O mantenedor registra fonte
+conferida, correção aplicada e validade renovada; relato comum de
+jogabilidade vai por issue, sem dado de saúde de ninguém anexado.
