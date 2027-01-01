@@ -35,7 +35,7 @@ await pagina.goto(url, { waitUntil: "networkidle" });
 await pagina.waitForSelector(".marca-nome");
 await pagina.getByRole("button", { name: /Sessão curta/ }).click();
 for (let i = 0; i < 6; i += 1) {
-  await pagina.getByRole("button", { name: /Pode pagar/ }).click();
+  await pagina.getByRole("button", { name: /Pode seguir/ }).click();
   await pagina
     .getByRole("button", { name: i === 5 ? /Fechar o treino/ : /Próxima cena/ })
     .click();
