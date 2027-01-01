@@ -168,6 +168,42 @@ describe("interface, caminhos restantes", () => {
     expect(raiz.textContent).toContain("Cena 2 de 6");
   });
 
+  it("apagar o histórico da sessão volta ao estado vazio", () => {
+    const raiz = montar();
+    clicarPorTexto(raiz, "Sessão curta");
+    for (let i = 0; i < 6; i += 1) {
+      clicarPorTexto(raiz, "Pode seguir");
+      clicarPorTexto(raiz, i === 5 ? "Fechar o treino" : "Próxima cena");
+    }
+    clicarPorTexto(raiz, "Meu histórico");
+    expect(raiz.textContent).toContain("sessão curto");
+    clicarPorTexto(raiz, "Apagar o histórico");
+    expect(raiz.textContent).toContain("Nenhuma sessão registrada");
+    expect(window.localStorage.getItem("fornalha-de-janeiro:historico:v1")).toBeNull();
+  });
+
+  it("limpeza bloqueada pelo navegador avisa e permite recomeçar", () => {
+    const raiz = montar();
+    clicarPorTexto(raiz, "Sessão curta");
+    for (let i = 0; i < 6; i += 1) {
+      clicarPorTexto(raiz, "Pode seguir");
+      clicarPorTexto(raiz, i === 5 ? "Fechar o treino" : "Próxima cena");
+    }
+    clicarPorTexto(raiz, "Meu histórico");
+    const original = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = () => {
+      throw new Error("bloqueado");
+    };
+    try {
+      clicarPorTexto(raiz, "Apagar o histórico");
+      expect(raiz.textContent).toContain("bloqueou a limpeza");
+      clicarPorTexto(raiz, "Apagar e recomeçar o histórico");
+      expect(raiz.textContent).not.toContain("bloqueou a limpeza");
+    } finally {
+      Storage.prototype.removeItem = original;
+    }
+  });
+
   it("histórico da sessão não persiste placar em claro", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Meu histórico");
