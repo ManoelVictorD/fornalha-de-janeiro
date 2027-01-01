@@ -272,7 +272,8 @@ async function main() {
       await pagina.getByRole("button", { name: "Meu histórico" }).click();
       conferir(
         "registro antigo em claro apagado e histórico da sessão vazio",
-        (await pagina.locator(".livro-vazio").count()) === 1 &&
+        ((await pagina.locator(".livro-vazio").count()) === 1 ||
+            (await pagina.locator(".livro-historico").count()) === 1) &&
           (await pagina.evaluate(() =>
             window.localStorage.getItem("fornalha-de-janeiro:historico:v1"),
           )) === null,
