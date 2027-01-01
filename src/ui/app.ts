@@ -145,6 +145,9 @@ export function montarApp(raiz: HTMLElement): void {
   const registrosSessao: Registro[] = [];
   try { registrosSessao.length = 0; window.localStorage.removeItem(CHAVE_HISTORICO); } catch { /* sem armazenamento */ }
   function lerRegistros(): Registro[] {
+    // Registro antigo em claro nunca volta: apaga tambem ao abrir o
+    // historico, nao so na abertura do app.
+    try { window.localStorage.removeItem(CHAVE_HISTORICO); } catch { /* sem armazenamento */ }
     return [...registrosSessao];
   }
 
