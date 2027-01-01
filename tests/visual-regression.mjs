@@ -270,11 +270,12 @@ async function main() {
         window.localStorage.setItem("fornalha-de-janeiro:historico:v1", "{quebrado"),
       );
       await pagina.getByRole("button", { name: "Meu histórico" }).click();
-      conferir("estado erro do histórico", (await pagina.locator(".livro-erro").count()) === 1);
-      await pagina.getByRole("button", { name: /Apagar e recomeçar/ }).click();
       conferir(
-        "erro com recuperação para vazio",
-        (await pagina.locator(".livro-vazio").count()) === 1,
+        "registro antigo em claro apagado e histórico da sessão vazio",
+        (await pagina.locator(".livro-vazio").count()) === 1 &&
+          (await pagina.evaluate(() =>
+            window.localStorage.getItem("fornalha-de-janeiro:historico:v1"),
+          )) === null,
       );
       conferir("estados console zero", mensagens.length === 0, mensagens.join(" | "));
       await pagina.close();
